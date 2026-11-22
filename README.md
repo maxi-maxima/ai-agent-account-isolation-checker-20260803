@@ -23,6 +23,8 @@ JSON output now includes each credential-like file's `entropy_bits_per_byte` and
 ## Remediation plans
 Use `--remediation` to print a reviewable rotation and isolation plan for duplicate credential-like files. The command does not delete or move files; it names the duplicate, explains the account-boundary risk, and lists manual verification steps.
 
+Repeated or aliased inputs that resolve to the same profile root are scanned once, so passing the same directory twice does not create a false cross-profile duplicate.
+
 ## Example
 See `examples/` for input files and expected output.
 

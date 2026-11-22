@@ -36,11 +36,23 @@ def looks_secret(path, root):
     return SECRET.search(os.path.basename(path)) or SECRET.search(rel)
 
 
+def canonical_root(root):
+    return os.path.normcase(os.path.realpath(root))
+
+
 def scan_roots(roots, min_entropy):
     seen = {}
     findings = []
     files = []
+    unique_roots = []
+    root_keys = set()
     for root in roots:
+        key = canonical_root(root)
+        if key in root_keys:
+            continue
+        root_keys.add(key)
+        unique_roots.append(root)
+    for root in unique_roots:
         for dirpath, _, names in os.walk(root):
             for name in names:
                 path = os.path.join(dirpath, name)
